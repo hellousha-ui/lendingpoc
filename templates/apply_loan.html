@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Apply for a Loan</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    margin: 0;
+}
+
+/* Header */
+/* Header */
+.header {
+    background: #0033A1;
+    padding: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: fixed;     /* make sticky */
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;        /* define fixed height */
+    z-index: 3000;       /* ensure it's on top */
+}
+
+.header img {
+    height: 40px;
+}
+
+/* Layout */
+.dashboard {
+    display: flex;
+}
+.page-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0033A1;
+    margin: 0 0 25px 0;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #d6e0f5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.page-title::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: #0033A1;
+    border-radius: 50%;
+}
+
+.page-subtitle {
+    font-size: 14px;
+    color: #667;
+    margin-top: -10px;
+    margin-bottom: 25px;
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section {
+    border: 1px solid #d6e0f5;
+    padding: 18px 20px;
+    border-radius: 10px;
+    margin-bottom: 28px;
+    background: #f9fbff;
+}
+
+.section-title {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0033A1;
+    border-left: 5px solid #0033A1;
+    padding-left: 10px;
+}
+
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #0033A1;
+    position: fixed;
+    top: 100px;     /* ⬅ FIX: move below header */
+    left: 0;
+    bottom: 0;
+
+    padding: 20px;
+    overflow-y: auto;
+}
+
+
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+.sidebar a:hover {
+    background: #0055cc;
+}
+
+/* Main content */
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+    background: #ffffff;
+    margin-left: 260px;
+    margin-top: 120px; /* slightly below header & spacing */
+}
+
+
+/* Form card */
+.loan-form {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 750px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.08);
+}
+
+/* Uniform fields */
+.loan-form input,
+.loan-form select,
+.loan-form button {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+label {
+    font-weight: 600;
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    color: #003f9a;
+}
+
+input, select {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #b7c5e3;
+    font-size: 15px;
+}
+
+/* Button */
+button {
+    padding: 14px;
+    margin-top: 25px;
+    background: #0066ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+button:hover {
+    background: #003f9a;
+    transform: scale(1.03);
+}
+.main-content h2 {
+    font-family: Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #0033A1;
+    margin-top: 0;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+/* Chatbot */
+.chatbot {
+    width: 330px;
+    height: 480px;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0px 0px 14px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: "Segoe UI";
+    z-index: 2000;
+}
+.chat-header {
+    background: #0033A1;
+    padding: 12px;
+    color: white;
+    font-size: 17px;
+    text-align: center;
+    font-weight: 600;
+}
+.chat-box {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+.chat-input {
+    display: flex;
+    padding: 10px;
+    gap: 10px;
+}
+.chat-input input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+.chat-input button {
+    background: #0033A1;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.bot-message { background: #eef3ff; padding: 8px; margin-bottom: 10px; border-radius: 6px; }
+.user-message { background: #d4ffe1; padding: 8px; margin-bottom: 10px; border-radius: 6px; text-align: right; }
+
+/* =============================
+     AI Real-Time Eligibility Meter
+   ============================= */
+/* Floating Compact AI Score Widget */
+.score-container {
+    position: fixed;
+    top: 110px;
+    right: 25px;
+    z-index: 2600;
+
+    width: 290px;   /* 290 + 20 + 20 = 330 → EXACT MATCH */
+    background: #ffffff;
+    padding: 18px 20px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    border: 1px solid #d0d9f0;
+    box-shadow: 0px 4px 16px rgba(0,0,0,0.18);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+
+/* Glow pulse when score changes */
+.score-container.pulse {
+    box-shadow: 0px 0px 22px rgba(0,140,255,0.85);
+    transform: scale(1.03);
+}
+
+/* Circular Gauge */
+.gauge {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.gauge svg {
+    width: 160px;
+    height: 160px;
+    transform: rotate(-90deg);
+}
+
+/* Background Circle */
+.gauge circle.bg {
+    fill: none;
+    stroke: #e5e8ef;
+    stroke-width: 14;
+}
+
+/* Progress Ring */
+.gauge circle.progress {
+    fill: none;
+    stroke-width: 14;
+    stroke-linecap: round;
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+    transition: stroke-dashoffset 0.8s ease, stroke 0.4s ease;
+}
+
+/* Score Value in Center */
+#gaugeValue {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 32px;
+    font-weight: 800;
+    color: #0033A1;
+    transition: transform 0.4s cubic-bezier(0.2,1.5,0.4,1);
+}
+
+/* Bounce animation on update */
+#gaugeValue.bounce {
+    transform: translate(-50%, -50%) scale(1.25);
+}
+/* Force date input to use same font everywhere */
+input[type="date"] {
+    font-family: Arial, sans-serif !important;
+    font-size: 15px !important;
+    color: #003f9a !important;
+    padding: 12px;
+}
+
+/* Chrome/Edge internal text */
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+    font-family: Arial, sans-serif !important;
+    color: #003f9a !important;
+}
+
+/* Placeholder (before selecting date) */
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+    font-family: Arial, sans-serif !important;
+    color: #003f9a !important;
+}
+
+
+/* Needle Pointer */
+.needle {
+    width: 4px;
+    height: 70px;
+    background: #ff4747;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(0deg);
+    transition: transform 0.8s ease;
+    border-radius: 2px;
+}
+
+
+
+.score-label {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #0033A1;
+}
+
+.score-bar-outer {
+    width: 100%;
+    height: 22px;
+    background: #e4e9f5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.score-bar-inner {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff4747, #ffc947, #4caf50);
+    transition: width 0.8s ease;
+    border-radius: 12px;
+}
+
+.score-value {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: right;
+}
+
+    .vertical-line {
+    width: 6px;
+    background: #0033A1;
+    border-radius: 4px;
+    margin-right: 25px;
+    min-height: 100%;
+}
+
+</style>
+</head>
+
+
+<script>
+/* ---------------------------
+   AI Loan Advisor Chatbot
+----------------------------*/
+function sendMessage() {
+    let input = document.getElementById("userInput");
+    let message = input.value.trim();
+    if (!message) return;
+
+    appendMessage("user-message", message);
+    input.value = "";
+
+    fetch("/loan-bot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+    })
+    .then(res => res.json())
+    .then(data => {
+        appendMessage("bot-message", data.reply);
+    });
+}
+
+function appendMessage(type, text) {
+    const box = document.getElementById("chatBox");
+    const div = document.createElement("div");
+    div.className = type;
+    div.innerText = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+}
+
+
+
+
+</script>
+
+
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h2>Cognizant Lending Platform: Borrower Dashboard</h2>
+    <img src="/static/cognizant.jpg" alt="Cognizant Logo">
+</div>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <a href="/borrower/apply-loan">Apply for Loans</a>
+        <a href="/track-status">Track Loan Status</a>
+        <a href="/repayment-status">View Repayment Status</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <h2 class="page-title fade-in">Apply for a Loan</h2>
+<div class="page-subtitle fade-in">
+    Complete your KYC, financial, and property details to begin your home loan process.
+</div>
+
+
+  <div class="score-container" id="scoreWidget">
+    <h3 style="text-align:center;margin-top:0;color:#0033A1;">
+        AI Loan Eligibility Score
+    </h3>
+
+    <div class="gauge">
+        <svg>
+            <defs>
+                <linearGradient id="riskGradient">
+                    <stop offset="0%" stop-color="#ff4747"/>
+                    <stop offset="50%" stop-color="#ffc947"/>
+                    <stop offset="100%" stop-color="#4caf50"/>
+                </linearGradient>
+            </defs>
+
+            <circle class="bg" cx="80" cy="80" r="70"></circle>
+            <circle class="progress" id="gaugeProgress" 
+    cx="80" cy="80" r="70"
+    stroke="url(#riskGradient)"
+    stroke-dasharray="440"
+    stroke-dashoffset="440">
+</circle>
+
+        </svg>
+
+        <!-- Needle -->
+        <div class="needle" id="needle"></div>
+
+        <!-- Score Number -->
+        <div id="gaugeValue">--</div>
+    </div>
+
+    <p style="text-align:center;font-size:12px;color:#666">Updates as you type</p>
+</div>
+
+
+
+<div style="display:flex; gap:25px; align-items:flex-start;">
+    <div class="vertical-line"></div>
+    
+    <div style="flex-grow:1;">
+
+        <div class="loan-form">
+
+            <form action="/borrower/apply-loan" method="POST">
+
+
+               <!-- ============================
+     ⭐ KYC DETAILS
+============================ -->
+<div class="section">
+    <h3 class="section-title">KYC Details</h3>
+
+    <label>Full Name</label>
+    <input name="full_name" required>
+
+    <label>SSN (Last 4 Digits)</label>
+    <input name="ssn_last4" maxlength="4" pattern="[0-9]{4}" placeholder="1234" required>
+
+    <label>Email</label>
+    <input type="email" name="email">
+
+    <label>Date of Birth</label>
+    <input type="date" name="dob" required>
+</div>
+
+<!-- ============================
+     ⭐ PERSONAL DETAILS
+============================ -->
+<div class="section">
+    <h3 class="section-title">Personal Details</h3>
+
+    <label>Marital Status</label>
+    <select name="marital_status">
+        <option>Single</option>
+        <option>Married</option>
+        <option>Divorced</option>
+    </select>
+
+    <label>Dependents</label>
+    <input type="number" name="dependents">
+
+    <label>Address</label>
+    <input type="text" name="address">
+
+    <label>City</label>
+    <input type="text" name="city">
+
+    <label>State</label>
+    <input type="text" name="state">
+
+    <label>Zip</label>
+    <input type="text" name="zip">
+</div>
+
+<!-- ============================
+     ⭐ CREDIT PROFILE
+============================ -->
+<div class="section">
+    <h3 class="section-title">Credit Profile</h3>
+
+    <label>Credit Score</label>
+    <input type="number" name="credit_score">
+
+    <label>Past Loan Defaults?</label>
+    <select name="defaults">
+        <option>No</option>
+        <option>Yes</option>
+    </select>
+
+    <label>Annual Income</label>
+    <input type="number" name="annual_income" required>
+
+    <label>Other Income</label>
+    <input type="number" name="other_income">
+
+    <label>Existing Monthly Debt (EMI)</label>
+    <input type="number" name="monthly_debt">
+</div>
+
+<!-- ============================
+     ⭐ EMPLOYMENT DETAILS
+============================ -->
+<div class="section">
+    <h3 class="section-title">Employment Details</h3>
+
+    <label>Employment Status</label>
+    <select name="employment">
+        <option>Salaried</option>
+        <option>Self-Employed</option>
+        <option>Unemployed</option>
+    </select>
+
+    <label>Employer Name</label>
+    <input type="text" name="employer_name">
+
+    <label>Employer Address</label>
+    <input type="text" name="employer_address">
+
+    <label>Employment Type</label>
+    <select name="employment_type">
+        <option>Full-Time</option>
+        <option>Part-Time</option>
+        <option>Contractor</option>
+    </select>
+
+    <label>Employment Status</label>
+    <select name="employment_status">
+        <option>Active</option>
+        <option>Not-Active</option>
+    </select>
+
+    <label>Annual Salary</label>
+    <input type="number" name="annual_salary">
+
+    <label>Years in Job</label>
+    <input type="number" name="experience">
+</div>
+
+<!-- ============================
+     ⭐ LOAN DETAILS
+============================ -->
+<div class="section">
+    <h3 class="section-title">Loan Details</h3>
+
+    <label>Loan Type</label>
+    <select name="loan_type">
+        <option>FHA Loan</option>
+        <option>VA Loan</option>
+        <option>USDA Loan</option>
+        <option>Conventional</option>
+    </select>
+
+    <label>Loan Purpose</label>
+    <input type="text" name="loan_purpose">
+
+    <label>Loan Amount</label>
+    <input type="number" name="loan_amount">
+
+    <label>Interest Rate</label>
+    <input type="number" name="interest_rate">
+
+    <label>Rate Type</label>
+    <select name="rate_type">
+        <option>Fixed-Rate</option>
+        <option>Floating-Rate</option>
+        <option>Hybrid-Rate</option>
+        <option>Interest-Only</option>
+    </select>
+
+    <label>Term Months</label>
+    <input type="number" name="term_months">
+
+    <label>Downpayment Amount</label>
+    <input type="number" name="down_payment_amount">
+
+    <label>Downpayment Percentage</label>
+    <input type="number" name="down_payment_percent">
+</div>
+
+<!-- ============================
+     ⭐ PROPERTY DETAILS
+============================ -->
+<div class="section">
+    <h3 class="section-title">Property Details</h3>
+
+    <label>Property Address</label>
+    <input type="text" name="property_address">
+
+    <label>Property City</label>
+    <input type="text" name="property_city">
+
+    <label>Property State</label>
+    <input type="text" name="property_state">
+
+    <label>Property Zip</label>
+    <input type="text" name="property_zip">
+
+    <label>Property Value</label>
+    <input type="number" name="property_value">
+
+    <label>Appraisal Value</label>
+    <input type="number" name="appraisal_value">
+
+    <label>Occupancy Type</label>
+    <select name="occupancy_type">
+        <option>Primary</option>
+        <option>Secondary</option>
+        <option>Investment</option>
+    </select>
+</div>
+
+<!-- SUBMIT -->
+<button type="button" onclick="submitLoanForm(event)">
+    Submit Loan Application
+</button>
+
+
+            </form>
+                </div> <!-- loan-form -->
+    </div> <!-- right container -->
+</div> <!-- flex container with vertical bar -->
+
+
+      
+
+    </div>
+
+    <!-- AI Chatbot -->
+    <div id="aiBot" class="chatbot">
+        <div class="chat-header">AI Loan Advisor</div>
+        <div id="chatBox" class="chat-box"></div>
+
+        <div class="chat-input">
+            <input id="userInput" type="text" placeholder="Ask about any home loan type..." />
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+</div>
+<script>
+function submitLoanForm(e) {
+    e.preventDefault();
+
+    const payload = collectLoanInputs();
+
+    fetch("/api/submit-loan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log("ORCHESTRATOR RESPONSE:", data);
+
+        if (data.status === "SUCCESS") {
+            alert("Loan Application Submitted Successfully!");
+
+            // Reload page to show updated UI
+            window.location.reload();
+        } 
+        else {
+            alert("Loan submission failed: " + (data.reason || "Unknown error"));
+        }
+    })
+    .catch(err => {
+        alert("Error submitting loan: " + err);
+        console.error(err);
+    });
+}
+
+    
+// === Collect form values ===
+function collectLoanInputs() {
+    return {
+        full_name: document.querySelector("[name='full_name']").value,
+        ssn_last4: document.querySelector("[name='ssn_last4']").value,
+        email: document.querySelector("[name='email']").value,
+        dob: document.querySelector("[name='dob']").value,
+        marital_status: document.querySelector("[name='marital_status']").value,
+        dependents: document.querySelector("[name='dependents']").value,
+        address: document.querySelector("[name='address']").value,
+        city: document.querySelector("[name='city']").value,
+        state: document.querySelector("[name='state']").value,
+        zip: document.querySelector("[name='zip']").value,
+
+        credit_score: document.querySelector("[name='credit_score']").value,
+        defaults: document.querySelector("[name='defaults']").value,
+
+        // FIXED NAMES → backend expects "income" and "current_emi"
+        income: document.querySelector("[name='annual_income']").value,
+        current_emi: document.querySelector("[name='monthly_debt']").value,
+
+        other_income: document.querySelector("[name='other_income']").value,
+
+        employer_name: document.querySelector("[name='employer_name']").value,
+        employer_address: document.querySelector("[name='employer_address']").value,
+        employment_type: document.querySelector("[name='employment_type']").value,
+        employment_status: document.querySelector("[name='employment_status']").value,
+        annual_salary: document.querySelector("[name='annual_salary']").value,
+
+        loan_type: document.querySelector("[name='loan_type']").value,
+        loan_purpose: document.querySelector("[name='loan_purpose']").value,
+        loan_amount: document.querySelector("[name='loan_amount']").value,
+        interest_rate: document.querySelector("[name='interest_rate']").value,
+        rate_type: document.querySelector("[name='rate_type']").value,
+        term_months: document.querySelector("[name='term_months']").value,
+        down_payment_amount: document.querySelector("[name='down_payment_amount']").value,
+        down_payment_percent: document.querySelector("[name='down_payment_percent']").value,
+
+        property_address: document.querySelector("[name='property_address']").value,
+        property_city: document.querySelector("[name='property_city']").value,
+        property_state: document.querySelector("[name='property_state']").value,
+        property_zip: document.querySelector("[name='property_zip']").value,
+        property_value: document.querySelector("[name='property_value']").value,
+        appraisal_value: document.querySelector("[name='appraisal_value']").value,
+        occupancy_type: document.querySelector("[name='occupancy_type']").value
+    };
+}
+
+
+// === Update UI scoring meter ===
+function updateScoreUI(score) {
+    const value = document.getElementById("gaugeValue");
+    const gauge = document.getElementById("gaugeProgress");
+    const needle = document.getElementById("needle");
+    const widget = document.getElementById("scoreWidget");
+
+    if (!value || !gauge || !needle) return;
+
+    let pct = Math.max(0, Math.min(score, 100));
+
+    /* Update score text */
+    value.innerText = pct + "%";
+
+    /* Bounce animation */
+    value.classList.add("bounce");
+    setTimeout(() => value.classList.remove("bounce"), 350);
+
+    /* Convert % → stroke offset */
+    let offset = 440 - (440 * pct / 100);
+    gauge.style.strokeDashoffset = offset;
+
+    /* Needle rotation — 0° to 180° */
+    let needleDeg = (pct * 1.8);  
+    needle.style.transform = `translateX(-50%) rotate(${needleDeg}deg)`;
+
+    /* Glow pulse */
+    widget.classList.add("pulse");
+    setTimeout(() => widget.classList.remove("pulse"), 500);
+
+    /* Color changes by risk zone */
+    if (pct < 40) {
+        gauge.style.stroke = "#ff4747";  // Red
+        needle.style.background = "#ff4747";
+    } else if (pct < 70) {
+        gauge.style.stroke = "#ffc947";  // Yellow
+        needle.style.background = "#ffc947";
+    } else {
+        gauge.style.stroke = "#4caf50";  // Green
+        needle.style.background = "#4caf50";
+    }
+}
+
+
+// === Call AI Orchestrator API ===
+function calculateEligibilityScore() {
+    const payload = collectLoanInputs();
+
+    fetch("/api/eligibility-score", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.score !== undefined) {
+            updateScoreUI(data.score);
+        }
+    })
+    .catch(err => console.error("AI Score Error:", err));
+}
+
+// === Real-time triggers ===
+document.addEventListener("DOMContentLoaded", function () {
+    document
+        .querySelectorAll(".loan-form input, .loan-form select")
+        .forEach(el => el.addEventListener("input", calculateEligibilityScore));
+});
+    
+</script>
+
+</body>
+</html>

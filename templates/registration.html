@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cognizant Registration</title>
+
+    <style>
+        :root {
+            --cog-blue: #0066ff;
+            --cog-dark: #003f9a;
+            --cog-light: #e9f1ff;
+            --error-red: #c62828;
+            --card-bg: rgba(255, 255, 255, 0.78);
+        }
+
+        body {
+            margin: 0;
+            padding-top: 90px; 
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, var(--cog-light), #ffffff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* Cognizant Header */
+        header.cog-header {
+            width: 100%;
+            background: white;
+            border-bottom: 2px solid rgba(0, 64, 154, 0.15);
+            padding: 14px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 20;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .header-content {
+            width: 92%;
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .cog-logo svg {
+            height: 36px;
+        }
+
+        /* Registration Card */
+        .container {
+            width: 440px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+            backdrop-filter: blur(12px);
+            animation: slideUp 1.1s ease-out;
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--cog-dark);
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-top: 12px;
+            color: var(--cog-dark);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #b7c5e3;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--cog-blue);
+            box-shadow: 0 0 6px rgba(0, 102, 255, 0.35);
+            outline: none;
+        }
+
+        /* Flash Messages */
+        .flash-error {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(198, 40, 40, 0.15);
+            border-left: 4px solid var(--error-red);
+            color: var(--error-red);
+            border-radius: 6px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .flash-success {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(0, 153, 0, 0.15);
+            border-left: 4px solid green;
+            color: #0a7a0a;
+            border-radius: 6px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 28px;
+            background: var(--cog-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            background: var(--cog-dark);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: var(--cog-blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            color: var(--cog-dark);
+        }
+
+        .disclaimer-box {
+            margin-top: 22px;
+            padding: 12px 15px;
+            font-size: 12.5px;
+            font-style: italic;
+            color: #0a3c8c;
+            background: rgba(0, 102, 255, 0.10);
+            border: 1px solid rgba(0, 102, 255, 0.25);
+            border-radius: 6px;
+            text-align: center;
+            animation: fadeIn 1.4s ease-in-out;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 12px 0;
+            text-align: center;
+            background: #003f9a;
+            color: white;
+            font-size: 13px;
+            box-shadow: 0 -2px 6px rgba(0,0,0,0.15);
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { transform: translateY(45px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- COGNIZANT HEADER -->
+    <header class="cog-header">
+        <div class="header-content">
+            <div class="cog-logo">
+                <svg width="170" height="38" viewBox="0 0 310 64" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="45" font-size="42" font-family="Segoe UI, Arial" fill="#003f9a" font-weight="700">
+                        Cognizant
+                    </text>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Create Your Account</h2>
+
+        <!-- FLASH MESSAGES (Flask) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="flash-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="/register" method="POST">
+
+            <label>Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required minlength="6">
+
+            <label>Select Role</label>
+            <select name="role" required>
+                <option value="">-- Select Role --</option>
+                <option value="borrower">Borrower</option>
+                <option value="case_manager">Case Manager</option>
+                <option value="underwriter">Underwriter</option>
+                <option value="risk_manager">Risk Manager</option>
+                <option value="legal_manager">Legal Manager</option>
+                <option value="valuer">Valuer</option>
+                <option value="collections">Collections</option>
+                <option value="support">Support</option>
+            </select>
+
+            <button class="btn" type="submit">Register</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+
+        <div class="disclaimer-box">
+            This is a Cognizant internal prototype. Unauthorized use is prohibited.
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Cognizant. Internal Prototype – Confidential.
+    </footer>
+
+</body>
+</html>

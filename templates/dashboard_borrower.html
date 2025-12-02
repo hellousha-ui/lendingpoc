@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Borrower Dashboard</title>
+<link rel="stylesheet" href="/static/styles.css">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+}
+.header {
+    background: #0033A1;
+    padding: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* This moves logo to the right */
+}
+.header img {
+    height: 40px;
+}
+.dashboard {
+    display: flex;
+}
+.sidebar {
+    width: 220px;
+    background: #0033A1;
+    height: 100vh;
+    padding: 20px;
+}
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+.sidebar a:hover {
+    background: #0055cc;
+}
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+    background: #ffffff;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h2>Cognizant Lending Platform: Borrower Dashboard</h2>
+    <img src="/static/cognizant.jpg" alt="Cognizant Logo">
+</div>
+
+<div class="dashboard">
+    <div class="sidebar">
+        <a href="/borrower/apply-loan">Apply for Loans</a>
+        <a href="/track-status">Track Loan Status</a>
+        <a href="/repayment-status">View Repayment Status</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h3>Welcome, {{ name }} 👋</h3>
+        <p>Select an option from the left menu.</p>
+    </div>
+</div>
+
+</body>
+</html>

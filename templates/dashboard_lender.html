@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lender Dashboard</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f4f7fb;
+}
+.header {
+    background: #0033A1;
+    padding: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+}
+.header img {
+    height: 40px;
+    margin-right: 10px;
+}
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <img src="/static/cognizant-logo.svg">
+    <h2>Lender Dashboard</h2>
+</div>
+
+<div class="container">
+    <h3>Welcome, {{ name }} 👋</h3>
+
+    <p>As a lender, you can:</p>
+    <ul>
+        <li>View loan requests</li>
+        <li>Approve/reject applications</li>
+        <li>Track repayments</li>
+    </ul>
+
+    <a href="/logout">Logout</a>
+</div>
+
+</body>
+</html>
